@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>Könyvjelző · Közös olvasólista</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page masthead-inner">
+      <span class="brand"><span class="bookmark" aria-hidden="true"></span>Könyvjelző</span>
+      <span class="masthead-label">Közös olvasólista</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Mi legyen a<br>következő könyv?</h1>
+        <p>Gyűjtsétek össze, mit szeretnétek elolvasni, és jelöljétek, mi került már le a listáról.</p>
+      </div>
+      <div class="shelf" aria-hidden="true">
+        <span class="spine spine-first"></span>
+        <span class="spine spine-second"></span>
+        <span class="spine spine-third"></span>
+        <span class="spine spine-fourth"></span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="entry" aria-labelledby="entry-title">
+        <h2 id="entry-title">Új könyv</h2>
+        <form id="book-form">
+          <label for="title">Cím</label>
+          <input id="title" name="title" required maxlength="160" placeholder="A kis herceg">
+
+          <label for="author">Szerző</label>
+          <input id="author" name="author" required maxlength="120" placeholder="Antoine de Saint-Exupéry">
+
+          <button class="primary" id="add-book" type="submit" disabled>Hozzáadás <span aria-hidden="true">+</span></button>
+        </form>
+        <p class="note">A lista nyilvános. Próbaadatokkal töltsd ki.</p>
+      </section>
+
+      <section class="collection" aria-labelledby="collection-title">
+        <div class="collection-heading">
+          <h2 id="collection-title">A polcon</h2>
+          <p id="book-count"></p>
+        </div>
+        <div class="filters" role="group" aria-label="Szűrés olvasási állapot szerint">
+          <button type="button" data-filter="all" aria-pressed="true">Mind</button>
+          <button type="button" data-filter="pending" aria-pressed="false">Olvasásra vár</button>
+          <button type="button" data-filter="finished" aria-pressed="false">Elolvasva</button>
+        </div>
+        <p class="feedback" id="feedback" role="status" hidden></p>
+        <p class="empty" id="empty">A lista betöltése…</p>
+        <ul class="books" id="books"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
