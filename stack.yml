@@ -93,6 +93,7 @@ networks:
 
 volumes:
   db_data:
+    name: "${DB_VOLUME_NAME:-}"
 
 configs:
   db_init:

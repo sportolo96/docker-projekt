@@ -68,15 +68,25 @@ docker stack ps konyvjelzo
 
 Várd meg a web 1/1, az api 2/2 és a db 1/1 állapotot, majd nyisd meg a [helyi alkalmazást](http://localhost:8080/). Az [API állapotvégpontja](http://localhost:8080/api/health) az adatbázis lekérdezése után ad vissza {"status":"ok"} értéket.
 
+### Újratelepítés a bemutatógépen
+
+A bemutatógépen az alábbi paranccsal telepítsd újra a stacket, hogy a helyreállított PostgreSQL-kötet csatolva maradjon. Új környezetben a fenti alaptelepítés a stack nevéből képezi a kötet nevét.
+
+~~~bash
+DB_VOLUME_NAME=konyvjelzo_db_data_restored_20261210 docker stack deploy -c stack.yml konyvjelzo
+~~~
+
+A 2026. december 10-i helyreállításkor három könyvet mentettem ki az eredeti kötet másolatából. Frissen inicializált kötetre töltöttem vissza az adatokat. Az ellenőrzéskor egyezett a sorok száma és a tartalmukból számolt ellenőrző összeg.
+
 ## Nyilvános demó
 
-[Könyvjelző megnyitása HTTPS-en](https://yesterday-hist-understanding-trademark.trycloudflare.com/)
+[Könyvjelző megnyitása HTTPS-en](https://proteins-url-dow-buffalo.trycloudflare.com/)
 
 A Quick Tunnel a stack web overlay hálózatán éri el az Nginxet. A tunnel külön segédkonténer. A stack három alkalmazásszolgáltatása önállóan működik.
 
 ~~~bash
 docker run -d --name konyvjelzo-tunnel --network konyvjelzo_web \
-  cloudflare/cloudflared:2026.8.0 tunnel --no-autoupdate --url http://konyvjelzo_web:8080
+  cloudflare/cloudflared:2026.8.0 tunnel --no-autoupdate --protocol http2 --url http://konyvjelzo_web:8080
 docker logs konyvjelzo-tunnel
 ~~~
 
